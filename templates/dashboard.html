@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My dashboard | Opportunity Hub{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <span class="eyebrow">YOUR SPACE</span>
+  <h1>Hello, {{ current_user.name }}</h1>
+  <p>Your account: {{ current_user.account_type|title }}</p>
+</section>
+
+<div class="dashboard-actions">
+  <a class="button primary" href="{{ url_for('opportunities') }}">Explore opportunities</a>
+  <a class="button secondary" href="{{ url_for('submit_opportunity') }}">＋ Submit an opportunity</a>
+</div>
+
+<section class="section">
+  <h2>Saved opportunities</h2>
+  <div class="opportunity-grid">
+    {% for item in saved %}
+      {% include "_opportunity_card.html" %}
+    {% else %}
+      <p class="muted">You have not saved any opportunities yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2>Your submissions</h2>
+  {% if submitted %}
+    <div class="submission-list">
+      {% for item in submitted %}
+        <div class="submission-row">
+          <div>
+            <strong>{{ item.title }}</strong>
+            <small>{{ item.category }} · {{ item.organisation }}</small>
+          </div>
+          <span class="status {{ 'approved' if item.approved else 'pending' }}">
+            {{ 'Published' if item.approved else 'Awaiting review' }}
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">You have not submitted any opportunities.</p>
+  {% endif %}
+</section>
+{% endblock %}
