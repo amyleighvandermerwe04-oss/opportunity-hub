@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | Opportunity Hub{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('opportunities') }}">← Back to opportunities</a>
+<article class="detail-layout"><div class="detail-main">
+  <div class="card-top"><span class="pill">{{ item.category }}</span>{% if item.is_sample %}<span class="sample-tag">SAMPLE LISTING</span>{% endif %}</div>
+  <h1>{{ item.title }}</h1><p class="organisation">{{ item.organisation }} · {{ item.location }}</p>
+  <h2>About this opportunity</h2><p class="preserve">{{ item.description }}</p>
+  <h2>Requirements / notes</h2><p class="preserve">{{ item.requirements or 'No requirements supplied.' }}</p>
+  {% if item.closing_date %}<p><strong>Closing date:</strong> {{ item.closing_date }}</p>{% endif %}
+  {% if item.is_sample %}<div class="notice">This is a sample listing for demonstration. It is not a live vacancy or funding offer.</div>{% endif %}
+</div><aside class="detail-side"><h3>Interested?</h3>
+  {% if current_user %}<form method="post" action="{{ url_for('toggle_save', opportunity_id=item.id) }}"><button class="button secondary full" type="submit">{{ 'Remove saved listing' if saved else '♡ Save opportunity' }}</button></form>{% else %}<a class="button secondary full" href="{{ url_for('login') }}">Sign in to save</a>{% endif %}
+  {% if item.application_url %}<a class="button primary full" href="{{ item.application_url }}" target="_blank" rel="noopener noreferrer">Visit application site ↗</a>{% else %}<p class="muted">No application link has been added.</p>{% endif %}
+  <p class="small-muted">Always verify the organisation and application details independently.</p>
+</aside></article>
+{% endblock %}

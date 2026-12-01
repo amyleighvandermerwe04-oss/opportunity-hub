@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Submit an opportunity | Opportunity Hub{% endblock %}
+{% block content %}
+<section class="form-page"><span class="eyebrow">GROW THE COMMUNITY</span><h1>Submit an opportunity</h1><p>Submissions are reviewed before they appear publicly. Only submit accurate information you are authorised to share.</p>
+<form method="post" class="stack-form form-card">
+<label>Opportunity title *<input name="title" required maxlength="160"></label>
+<label>Category *<select name="category" required><option value="">Choose category</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+<label>Organisation *<input name="organisation" required maxlength="160"></label>
+<label>Location *<input name="location" required placeholder="e.g. All South Africa or a province"></label>
+<label>Description *<textarea name="description" rows="5" required></textarea></label>
+<label>Requirements / notes<textarea name="requirements" rows="4"></textarea></label>
+<label>Official application URL<input name="application_url" type="url" placeholder="https://..."></label>
+<label>Closing date<input name="closing_date" placeholder="e.g. 31 January 2027"></label>
+<button class="button primary" type="submit">Send for review</button>
+</form></section>
+{% endblock %}

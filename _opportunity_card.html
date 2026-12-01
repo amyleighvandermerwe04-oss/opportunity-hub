@@ -1,0 +1,8 @@
+<article class="opportunity-card">
+  <div class="card-top"><span class="pill">{{ item.category }}</span>{% if item.is_sample %}<span class="sample-tag">SAMPLE</span>{% endif %}</div>
+  <h3><a href="{{ url_for('opportunity_detail', opportunity_id=item.id) }}">{{ item.title }}</a></h3>
+  <p class="organisation">{{ item.organisation }}</p>
+  <p class="location">⌖ {{ item.location }}</p>
+  {% if item.closing_date %}<p class="closing">Closing: {{ item.closing_date }}</p>{% endif %}
+  <a class="card-link" href="{{ url_for('opportunity_detail', opportunity_id=item.id) }}">View details →</a>
+</article>

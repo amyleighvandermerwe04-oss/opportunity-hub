@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Sign in' }} | Opportunity Hub{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-aside"><span class="eyebrow">YOUR NEXT CHAPTER</span><h1>Open the door to more.</h1><p>Keep opportunities in one place and take your next step with confidence.</p></div>
+<div class="auth-panel"><h2>{{ 'Create your account' if mode == 'register' else 'Welcome back' }}</h2><p>{{ 'Join Opportunity Hub for free.' if mode == 'register' else 'Sign in to continue.' }}</p>
+<form method="post" class="stack-form">
+  {% if mode == 'register' %}<label>Full name<input name="name" required autocomplete="name"></label>{% endif %}
+  <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+  <label>Password<input type="password" name="password" minlength="8" required autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}">{% if mode == 'register' %}<small>Use at least 8 characters.</small>{% endif %}</label>
+  {% if mode == 'register' %}<label>Account type<select name="account_type"><option value="individual">Individual</option><option value="business">Business</option></select></label>{% endif %}
+  <button class="button primary full" type="submit">{{ 'Create free account' if mode == 'register' else 'Sign in' }}</button>
+</form>
+<p class="auth-switch">{% if mode == 'register' %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to Opportunity Hub? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p>
+</div></section>
+{% endblock %}
