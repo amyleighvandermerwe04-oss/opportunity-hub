@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Explore Opportunities | Opportunity Hub{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">YOUR NEXT STEP STARTS HERE</span>
+  <h1>Explore opportunities</h1>
+  <p>Discover opportunities from across South Africa.</p>
+</section>
+
+<form method="get" class="filter-bar">
+  <input type="search" name="q" placeholder="Search by title or organisation" value="{{ request.args.get('q', '') }}">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for category in categories %}
+      <option value="{{ category }}" {% if request.args.get('category') == category %}selected{% endif %}>{{ category }}</option>
+    {% endfor %}
+  </select>
+  <input type="text" name="location" placeholder="Province or location" value="{{ request.args.get('location', '') }}">
+  <button class="button primary" type="submit">Search</button>
+  <a class="text-link" href="{{ url_for('opportunities') }}">Clear filters</a>
+</form>
+
+<div class="section-heading">
+  <h2>{{ opportunities|length }} opportunities found</h2>
+</div>
+
+<div class="opportunity-grid">
+  {% for item in opportunities %}
+    {% include "_opportunity_card.html" %}
+  {% else %}
+    <div class="empty-state">
+      <h3>No opportunities found</h3>
+      <p>Try changing your search or filters.</p>
+      <a class="button primary" href="{{ url_for('opportunities') }}">View all opportunities</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
