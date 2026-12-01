@@ -1,7 +1,19 @@
-Opportunity Hub
 
-CONNECT. GROW. SUCCEED.
+# Opportunity Hub
 
-Opportunity Hub is a South African platform connecting individuals and businesses to opportunities, jobs, learnerships, funding resources and business growth tools.
+### CONNECT. GROW. SUCCEED.
 
-Our goal is to make opportunities more accessible across all 11 official South African languages.
+Your opportunities. Your business. Your future.
+
+Opportunity Hub is a South African platform designed to connect individuals and businesses with:
+
+- Job opportunities
+- Learnerships and internships
+- Business funding and grants
+- Business growth resources
+- Suppliers and service providers
+- Entrepreneurial opportunities
+
+Our vision is to make opportunities more accessible across all 11 official South African languages.
+
+Building opportunities for a better future.
