@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin review | Opportunity Hub{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <span class="eyebrow">ADMINISTRATION</span>
+  <h1>Review submissions</h1>
+  <p>Approve accurate listings or remove submissions that should not be published.</p>
+</section>
+
+<div class="submission-list">
+  {% for item in pending %}
+    <div class="admin-item">
+      <div>
+        <span class="pill">{{ item.category }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.organisation }} · {{ item.location }}</p>
+        <p>{{ item.description }}</p>
+        {% if item.application_url %}
+          <a href="{{ item.application_url }}" target="_blank" rel="noopener noreferrer">Check application link ↗</a>
+        {% endif %}
+      </div>
+      <div class="admin-actions">
+        <form method="post" action="{{ url_for('approve_opportunity', opportunity_id=item.id) }}">
+          <button class="button primary" type="submit">Approve</button>
+        </form>
+        <form method="post" action="{{ url_for('reject_opportunity', opportunity_id=item.id) }}" onsubmit="return confirm('Delete this submission?')">
+          <button class="button danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h3>No pending submissions</h3>
+      <p>There is nothing to review right now.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
